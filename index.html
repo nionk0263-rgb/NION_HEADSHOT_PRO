@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>NION HEADSHOT PRO</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--card:#151f31;--line:#29364d;--accent:#58d5ff;--muted:#a9b7ca}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101d32,#080d17);color:#f4f7fb;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+main{max-width:520px;margin:auto;padding:18px 15px 34px}
+header{padding:22px 18px;border:1px solid #28445d;border-radius:20px;background:linear-gradient(135deg,#14385a,#17243b);margin-bottom:16px}
+h1{font-size:25px;margin:0 0 5px;letter-spacing:.5px}header p{margin:0;color:#c7d7e8;font-size:13px}
+.tag{display:inline-block;margin-top:12px;padding:5px 10px;border-radius:20px;background:#0b1c2d;color:var(--accent);font-size:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+h2{font-size:17px;margin:0 0 12px}p{line-height:1.55;color:#d1dbea;font-size:14px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #29364d;font-size:14px}
+.row:last-child{border:0}.value{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+button{border:0;border-radius:11px;padding:11px 14px;background:var(--accent);color:#071321;font-weight:800;font-size:14px}
+button.secondary{background:#27364d;color:#eef5ff}
+.controls{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin:12px 0}
+input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+small{color:var(--muted)}.note{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body><main>
+<header>
+<h1>NION HEADSHOT PRO</h1>
+<p>Free Fire Aim & Sensitivity Guide</p>
+<span class="tag">TECNO KM4 · Android 15 · 4GB RAM</span>
+</header>
+<section class="card">
+<h2>তোমার ফোনের জন্য শুরু করার Sensitivity</h2>
+<p>এগুলো পরীক্ষামূলক starting values—সব ফোনে বা সবার হাতে একই ফল দেয় না। Training Ground-এ পরীক্ষা করে অল্প অল্প করে বদলাবে।</p>
+<div id="settings">
+<div class="row"><span>General</span><span class="value">185</span></div>
+<div class="row"><span>Red Dot</span><span class="value">180</span></div>
+<div class="row"><span>2x Scope</span><span class="value">170</span></div>
+<div class="row"><span>4x Scope</span><span class="value">155</span></div>
+<div class="row"><span>Sniper Scope</span><span class="value">90</span></div>
+<div class="row"><span>Free Look</span><span class="value">150</span></div>
+<div class="row"><span>Fire Button Size</span><span class="value">52%</span></div>
+</div>
+</section>
+<section class="card">
+<h2>নিজের মতো Fine-tune করো</h2>
+<div class="controls"><label for="general">General</label><b class="value" id="gval">185</b><input id="general" type="range" min="0" max="200" value="185"></div>
+<div class="controls"><label for="red">Red Dot</label><b class="value" id="rval">180</b><input id="red" type="range" min="0" max="200" value="180"></div>
+<div class="controls"><label for="fire">Fire Button Size</label><b class="value" id="fval">52%</b><input id="fire" type="range" min="40" max="65" value="52"></div>
+<button onclick="reset()">Reset starting values</button>
+</section>
+<section class="card">
+<h2>কাছ থেকে ও দূর থেকে Aim</h2>
+<div class="row"><span>কাছ থেকে</span><span>ছোট ও নিয়ন্ত্রিত drag</span></div>
+<div class="row"><span>মাঝারি দূরত্ব</span><span>ধীরে aim adjust</span></div>
+<div class="row"><span>দূর থেকে</span><span>কম drag, scope control</span></div>
+<p class="note">একবারে একটি setting বদলাবে। ৫–১০ মিনিট একই setting পরীক্ষা করে তারপর সিদ্ধান্ত নেবে।</p>
+</section>
+<section class="card">
+<h2>নিরাপত্তা</h2>
+<p>এই অ্যাপ শুধু সেটিংস গাইড। এটি Free Fire-এ ঢোকে না, গেমের ফাইল বদলায় না এবং অটো-হেডশট/চিট দেয় না। কোনো “headshot APK”, injector বা config file ইনস্টল কোরো না—অ্যাকাউন্ট ও ফোন ঝুঁকিতে পড়তে পারে।</p>
+</section>
+<footer class="note">NION HEADSHOT PRO · Guide version 1.0</footer>
+</main>
+<script>
+const pairs=[['general','gval',''],['red','rval',''],['fire','fval','%']];
+pairs.forEach(([id,out,suffix])=>{const el=document.getElementById(id);el.addEventListener('input',()=>document.getElementById(out).textContent=el.value+suffix)});
+function reset(){document.getElementById('general').value=185;document.getElementById('red').value=180;document.getElementById('fire').value=52;pairs.forEach(([id,out,s])=>document.getElementById(out).textContent=document.getElementById(id).value+s)}
+</script>
+</body></html>
